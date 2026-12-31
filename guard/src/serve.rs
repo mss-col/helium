@@ -304,9 +304,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 std::thread::sleep(Duration::from_secs(1));
                 let cur = (mtime(&blocklist), mtime(&whitelist), mtime(&blacklist));
                 if cur != last {
-                    let st = load_state(&blocklist, &whitelist, &blacklist);
+                    // Fail blocklist mungkin tiada sekejap semasa build menggantikannya.
+                    // Jangan kosongkan hash jika fail tiada/rosak — kekalkan hash lama di memori.
+                    let new_hashes = store::read_blockfile(Path::new(&blocklist)).ok().map(|b| b.hashes);
+                    let wl = store::read_domain_set(Path::new(&whitelist));
+                    let bl = store::read_domain_set(Path::new(&blacklist));
                     let mut guard = shared.write().unwrap();
-                    *guard = st;
+                    if let Some(h) = new_hashes {
+                        guard.hashes = h;
+                    }
+                    guard.whitelist = wl;
+                    guard.blacklist = bl;
                     last = cur;
                 }
             }

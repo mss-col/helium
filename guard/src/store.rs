@@ -142,6 +142,40 @@ pub fn write_blockfile(path: &Path, hashes: &[u64], built_at: u64) -> io::Result
     Ok(buf.len())
 }
 
+/// Ganti fail sasaran dengan fail staging tanpa puncak 2x di flash:
+/// 1. salin fail lama ke backup (tmpfs /tmp) — guard kekal guna hash lama dalam memori
+/// 2. buang fail lama, salin fail baru ke .tmp di direktori sama, rename
+/// 3. jika salin gagal, pulihkan fail lama dari backup
+pub fn replace_blockfile(out: &Path, staged: &Path, backup: &Path) -> Result<usize, String> {
+    let had_old = out.exists();
+    if had_old {
+        fs::copy(out, backup).map_err(|e| format!("backup {}: {e}", out.display()))?;
+        fs::remove_file(out).map_err(|e| format!("buang lama {}: {e}", out.display()))?;
+    }
+    let tmp_dest = {
+        let mut s = out.as_os_str().to_os_string();
+        s.push(".tmp");
+        std::path::PathBuf::from(s)
+    };
+    let res = fs::copy(staged, &tmp_dest).and_then(|_| fs::rename(&tmp_dest, out));
+    match res {
+        Ok(_) => {
+            let _ = fs::remove_file(staged);
+            let _ = fs::remove_file(backup);
+            let len = fs::metadata(out).map(|m| m.len() as usize).map_err(|e| e.to_string())?;
+            Ok(len)
+        }
+        Err(e) => {
+            let _ = fs::remove_file(&tmp_dest);
+            if had_old {
+                let _ = fs::copy(backup, out);
+                let _ = fs::remove_file(backup);
+            }
+            Err(format!("tulis {}: {e}", out.display()))
+        }
+    }
+}
+
 pub struct BlockFile {
     pub count: u64,
     pub built_at: u64,

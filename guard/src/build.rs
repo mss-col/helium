@@ -123,7 +123,6 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         let _ = fs::remove_file(&dest);
     }
-    let _ = fs::remove_dir(&tmp);
 
     // Tambah blacklist pengguna (sentiasa disekat)
     let mut bl_count = 0u64;
@@ -143,8 +142,23 @@ pub fn run(args: &[String]) -> Result<(), String> {
     all.dedup();
 
     let built_at = store::now_unix();
-    let bytes = store::write_blockfile(Path::new(&out_path), &all, built_at)
-        .map_err(|e| format!("tulis {out_path}: {e}"))?;
+
+    // Tulis ke staging di /tmp (tmpfs), kemudian ganti fail sasaran secara 1x ruang.
+    // Puncak flash = saiz fail baru (bukan 2x) — membolehkan ~900k domain.
+    let staged = tmp.join("blocklist.new");
+    let _ = fs::create_dir_all(&tmp);
+    store::write_blockfile(&staged, &all, built_at)
+        .map_err(|e| format!("tulis staging {}: {e}", staged.display()))?;
+    let backup = tmp.join("blocklist.old");
+    let bytes = store::replace_blockfile(Path::new(&out_path), &staged, &backup)?;
+    let _ = fs::remove_dir_all(&tmp);
+
+    // Beritahu dnsmasq bersihkan cache (min_cache_ttl 3600s) supaya senarai baru
+    // berkuat kuasa serta-merta. Best-effort: tiada pidof/dnsmasq = abaikan.
+    let _ = Command::new("sh")
+        .arg("-c")
+        .arg("kill -HUP $(pidof dnsmasq) 2>/dev/null")
+        .status();
 
     // Kira whitelist untuk metadata sahaja
     let wl_count = store::read_domain_set(Path::new(&whitelist_path)).len();

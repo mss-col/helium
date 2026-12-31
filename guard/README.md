@@ -13,6 +13,24 @@ yang dimuat ke memori.
 - Tiada teks domain disimpan di flash; senarai mentah dimuat turun ke `/tmp`
   (tmpfs) semasa `build`.
 
+## Kapasiti & dedupe
+
+- Hash 64-bit disusun: **8 bait/domain**. 900,000 domain ≈ **7.2 MB** (`blocklist.bin`).
+- Build menulis senarai baharu ke **staging di `/tmp` (tmpfs)**, kemudian menyalin
+  fail lama ke `/tmp` (backup), membuang fail lama, dan menyalin fail baharu ke
+  `/etc/dnsmasq/blocklist.bin` (atomik `.tmp → rename`). **Puncak flash = 1× saiz
+  fail baharu** (bukan 2×). Jika salin gagal, fail lama dipulihkan dari backup.
+- Guard tidak mengosongkan hash jika fail blocklist tiada sekejap semasa swap —
+  hash lama kekal di memori hingga fail baharu lengkap.
+- **Dedupe automatik**: setiap domain dinormalkan (huruf kecil, buang trailing dot,
+  wildcard `*.`, format hosts/AdBlock/dnsmasq/domain), di-hash, kemudian
+  `sort_unstable()` + `dedup()` merentas SEMUA provider + blacklist. Ujian sintetik:
+  950,000 entri mentah (termasuk 50,000 pendua) → **900,006 unik** (900,000 + 6 blacklist).
+- Selepas build berjaya, `kill -HUP $(pidof dnsmasq)` (best-effort) membersihkan cache
+  dnsmasq (`min_cache_ttl=3600`) supaya senarai baru berkuat kuasa serta-merta.
+- Diukur hidup (ShimWRT): 900k domain build 3.4 s, RSS guard 7.5 MB, overlay bebas
+  1.4 MB semasa 900k aktif (kembali ~6.3 MB dengan senarai semasa 316k).
+
 ## Arahan
 
 ```sh
