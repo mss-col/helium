@@ -178,3 +178,16 @@
 #EasyListLegacy|Legacy|📦|ads|EasyList pre-filtered="https://cdn.jsdelivr.net/gh/mss-col/hosts@main/EasyList_Active.txt"
 #DandelionConsole|Legacy|📦|gaming|Gaming console ads="https://cdn.jsdelivr.net/gh/mss-col/hosts@main/DandelionConsole_Active.txt"
 #EssoEchap|Legacy|📦|security|Security list="https://cdn.jsdelivr.net/gh/mss-col/hosts@main/EssoEchap_Active.txt"
+
+# AWAS: EasyList_Active.txt (mirror mss-col/hosts) mengandungi google.com / raw.githubusercontent.com — JANGAN aktifkan.
+#NextDNS_OISD|NextDNS|🌐|ads,tracker|OISD big (domainswild)="https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild_big.txt"
+#NextDNS_AdGuardDNS|NextDNS|🌐|ads,tracker|AdGuard DNS filter="https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt"
+#NextDNS_1HostsLite|NextDNS|🌐|ads,tracker|1Hosts Lite="https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/domains.wildcards"
+#NextDNS_GoodbyeAds|NextDNS|🌐|ads,tracker|GoodbyeAds="https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt"
+#NextDNS_HaGeZiPRO|NextDNS|🌐|ads,tracker|HaGeZi Multi PRO="https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt"
+#NextDNS_HaGeZiUltimate|NextDNS|🌐|ads,tracker|HaGeZi Multi ULTIMATE="https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/ultimate.txt"
+#NextDNS_ShadowWhisperer|NextDNS|🌐|ads,tracker|ShadowWhisperer Tracking="https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking"
+#NextDNS_antiAD|NextDNS|🌐|ads|anti-AD="https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-domains.txt"
+#NextDNS_hBlock|NextDNS|🌐|ads,tracker|hBlock="https://hblock.molinero.dev/hosts_domains.txt"
+#NextDNS_adWars|NextDNS|🌐|ads|ad-wars (sumber NextDNS Recommended)="https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts"
+#NextDNS_tiuxoAds|NextDNS|🌐|ads|tiuxo ads (sumber NextDNS Recommended)="https://raw.githubusercontent.com/tiuxo/hosts/master/ads"

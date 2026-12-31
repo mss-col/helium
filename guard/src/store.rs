@@ -90,10 +90,16 @@ pub fn parse_list_line(line: &str) -> Option<String> {
         }
     }
 
-    // Format AdBlock: ||domain^ atau ||domain^$third-party
+    // Format AdBlock: ||domain^ atau ||domain^$third-party.
+    // Hanya peraturan domain penuh; peraturan berpath (||domain/ads) TIDAK boleh
+    // dijadikan blok domain (menyebabkan google.com terblok oleh EasyList).
     if let Some(rest) = l.strip_prefix("||") {
-        let end = rest.find(|c| c == '^' || c == '/' || c == '$').unwrap_or(rest.len());
-        return normalize_domain(&rest[..end]);
+        let end = rest.find(|c| c == '^' || c == '$').unwrap_or(rest.len());
+        let candidate = &rest[..end];
+        if candidate.contains('/') || candidate.contains('*') || candidate.contains('|') {
+            return None;
+        }
+        return normalize_domain(candidate);
     }
 
     // Format dnsmasq: address=/domain/0.0.0.0, local=/domain/, server=/domain/...
@@ -231,6 +237,11 @@ mod tests {
     fn parse_formats() {
         assert_eq!(parse_list_line("0.0.0.0 ads.example.com").as_deref(), Some("ads.example.com"));
         assert_eq!(parse_list_line("||tracker.example.com^").as_deref(), Some("tracker.example.com"));
+        assert_eq!(parse_list_line("||ads.example.com^$third-party").as_deref(), Some("ads.example.com"));
+        // Peraturan berpath mesti diabaikan, bukan blok seluruh domain
+        assert_eq!(parse_list_line("||google.com/adsense/start?x=1"), None);
+        assert_eq!(parse_list_line("||site.example.com/path^"), None);
+        assert_eq!(parse_list_line("@@||good.example.com^"), None);
         assert_eq!(parse_list_line("address=/bad.example.com/0.0.0.0").as_deref(), Some("bad.example.com"));
         assert_eq!(parse_list_line("local=/local.example.net/").as_deref(), Some("local.example.net"));
         assert_eq!(parse_list_line("# komen"), None);

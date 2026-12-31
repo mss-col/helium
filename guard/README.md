@@ -48,8 +48,12 @@ Tetapan dibaca daripada fail Helium sedia ada (UI tidak berubah):
 - `/etc/dnsmasq/helium-guard.meta` — metadata JSON untuk UI
 
 `serve` memantau mtime fail dan muat semula secara automatik (<1 saat).
-Format senarai disokong: hosts (`0.0.0.0 domain`), AdBlock (`||domain^`),
-dnsmasq (`address=/domain/`), wildcard (`*.domain`), domain sahaja.
+Format senarai disokong: hosts (`0.0.0.0 domain`), AdBlock (`||domain^`
+sahaja — peraturan berpath seperti `||domain/ads` DIABAIKAN, bukan blok
+domain penuh), dnsmasq (`address=/domain/`), wildcard (`*.domain`), domain sahaja.
+
+Jangan aktifkan `EasyList_Active.txt` dari mss-col/hosts: fail itu dibina salah
+dan mengandungi `google.com` serta `raw.githubusercontent.com` (blok Google).
 
 ## Binari
 
