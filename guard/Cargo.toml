@@ -1,0 +1,15 @@
+[package]
+name = "helium-guard"
+version = "1.0.0"
+edition = "2021"
+description = "Pemantau DNS ringan untuk Helium: hash 64-bit + padanan suffix, tanpa fail hosts besar"
+license = "GPL-3.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

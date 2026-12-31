@@ -9,7 +9,7 @@
 
 # --- HaGeZi Series (Recommended) ---
 #HaGeZi_Ultimate|Global|🌐|ads,tracker,malware|Maximum protection - 349K domains="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/hosts/ultimate.txt"
-#HaGeZi_ProPlus|Global|🌐|ads,tracker,malware|Extended protection - 246K domains="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/hosts/pro.plus.txt"
+#HaGeZi_ProPlus|Global|🌐|ads,tracker,malware|Extended protection - 284K domains="https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.plus-onlydomains.txt"
 #HaGeZi_Pro|Global|🌐|ads,tracker|Pro protection - 194K domains="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/hosts/pro.txt"
 #HaGeZi_Normal|Global|🌐|ads,tracker|Standard protection - 145K domains="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/hosts/multi.txt"
 #HaGeZi_Light|Global|🌐|ads|Light protection - 51K domains="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/hosts/light.txt"
