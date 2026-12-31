@@ -53,7 +53,9 @@ sahaja — peraturan berpath seperti `||domain/ads` DIABAIKAN, bukan blok
 domain penuh), dnsmasq (`address=/domain/`), wildcard (`*.domain`), domain sahaja.
 
 Jangan aktifkan `EasyList_Active.txt` dari mss-col/hosts: fail itu dibina salah
-dan mengandungi `google.com` serta `raw.githubusercontent.com` (blok Google).
+dan mengandungi `google.com`, `raw.githubusercontent.com`, `tailscale.com`, `cloudflare.com`.
+Whitelist disyorkan sentiasa: `tailscale.com`, `tailscale.io`, `speed.cloudflare.com`
+(kritikal untuk Tailscale/SOCKS5 probe & watchdog router).
 
 ## Binari
 
